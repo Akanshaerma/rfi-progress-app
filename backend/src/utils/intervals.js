@@ -65,10 +65,27 @@ function totalApprovedKm(approvedRanges) {
   return Number((meters / 1000).toFixed(3));
 }
 
+function intersectionMeters(fromM, toM, ranges) {
+  const s = Number(fromM);
+  const e = Number(toM);
+  if (e <= s) return 0;
+  const merged = mergeIntervals(ranges);
+  let covered = 0;
+  for (const r of merged) {
+    const overlapStart = Math.max(s, r.from_m);
+    const overlapEnd = Math.min(e, r.to_m);
+    if (overlapEnd > overlapStart) {
+      covered += overlapEnd - overlapStart;
+    }
+  }
+  return covered;
+}
+
 module.exports = {
   mergeIntervals,
   findMissingGaps,
   formatMissingMessage,
   hasRangeOverlap,
   totalApprovedKm,
+  intersectionMeters,
 };

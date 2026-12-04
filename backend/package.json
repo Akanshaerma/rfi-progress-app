@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test": "jest --runInBand"
+    "test": "node --test tests/workflow.test.js tests/rfiLogic.test.mjs tests/service.test.js"
   },
   "keywords": [],
   "author": "",

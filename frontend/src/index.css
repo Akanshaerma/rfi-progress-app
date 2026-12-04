@@ -32,3 +32,13 @@ th { background: #f8fafc; font-weight: 600; }
 .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: #e6ecf2; color: #1e293b; }
 .actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.modal-card { background: #fff; border-radius: 10px; padding: 20px; width: 100%; max-width: 460px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab-btn { padding: 7px 14px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #334155; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+.tab-btn.active { background: #0f52ba; color: #fff; border-color: #0f52ba; }
+.muted { color: #52606d; font-size: 0.84rem; }
+.badge-approved { background: #dcfce7; color: #14532d; }
+.badge-rejected { background: #fee2e2; color: #7f1d1d; }
+.badge-partly { background: #fef3c7; color: #92400e; }
+.badge-progress { background: #dbeafe; color: #1e40af; }

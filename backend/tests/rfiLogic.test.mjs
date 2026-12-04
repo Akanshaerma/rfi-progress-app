@@ -50,4 +50,5 @@ test('State machine enforces allowed transitions and roles', () => {
   assert.equal(validateTransition('Draft', 'Approved', 'engineer').ok, false);
   assert.equal(validateTransition('Inspected', 'Partly approved', 'contractor').ok, false);
   assert.equal(validateTransition('Inspected', 'Partly approved', 'engineer').ok, true);
+  assert.equal(validateTransition('Partly approved', 'Submitted', 'contractor').ok, false);
 });

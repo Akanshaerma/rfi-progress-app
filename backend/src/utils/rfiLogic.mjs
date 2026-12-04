@@ -13,7 +13,8 @@ export const VALID_TRANSITIONS = {
   Scheduled: ['Inspected'],
   Inspected: ['Approved', 'Rejected', 'Partly approved'],
   Rejected: ['Submitted'],
-  'Partly approved': ['Submitted'],
+  'Partly approved': [],
+  Approved: [],
 };
 
 export function parseChainage(ch) {
@@ -93,8 +94,8 @@ export function validateTransition(currentStatus, nextStatus, actorRole) {
   if (nextStatus === 'Submitted' && actorRole !== 'contractor') {
     return { ok: false, error: 'Only contractor can submit or resubmit an RFI' };
   }
-  if (['Scheduled', 'Inspected', 'Approved', 'Rejected', 'Partly approved'].includes(nextStatus) && actorRole !== 'engineer') {
-    return { ok: false, error: `Only engineer can move RFI to ${nextStatus}` };
+  if (['Scheduled', 'Inspected', 'Approved', 'Rejected', 'Partly approved'].includes(nextStatus) && !['engineer', 'admin'].includes(actorRole)) {
+    return { ok: false, error: `Only engineer or admin can move RFI to ${nextStatus}` };
   }
   return { ok: true };
 }

@@ -31,15 +31,21 @@ CREATE TABLE IF NOT EXISTS rfis (
   status VARCHAR(30) NOT NULL DEFAULT 'Draft'
     CHECK (status IN ('Draft', 'Submitted', 'Scheduled', 'Inspected', 'Approved', 'Rejected', 'Partly approved')),
   rejection_reason TEXT,
+  description TEXT,
   parent_rfi_id INTEGER REFERENCES rfis(id),
   revision_no INTEGER NOT NULL DEFAULT 0,
   version INTEGER NOT NULL DEFAULT 1,
+  submitted_at TIMESTAMP,
   scheduled_at TIMESTAMP,
   inspected_at TIMESTAMP,
   created_at TIMESTAMP NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
   CONSTRAINT chk_chainage_range CHECK (to_m > from_m AND from_m >= 0)
 );
+
+ALTER TABLE rfis ADD COLUMN IF NOT EXISTS description TEXT;
+ALTER TABLE rfis ADD COLUMN IF NOT EXISTS submitted_at TIMESTAMP;
+CREATE SEQUENCE IF NOT EXISTS rfi_number_seq START WITH 1;
 
 CREATE TABLE IF NOT EXISTS approved_stretches (
   id SERIAL PRIMARY KEY,

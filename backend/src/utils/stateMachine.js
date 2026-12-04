@@ -25,16 +25,36 @@ function canTransition(currentStatus, nextStatus, actorRole) {
   if (!nextMap || !nextMap[nextStatus]) {
     return {
       allowed: false,
+      code: "INVALID_TRANSITION",
       reason: `Cannot transition from '${currentStatus}' to '${nextStatus}'.`,
     };
   }
   if (!nextMap[nextStatus].includes(actorRole)) {
     return {
       allowed: false,
+      code: "FORBIDDEN_ROLE",
       reason: `Role '${actorRole}' cannot transition '${currentStatus}' to '${nextStatus}'.`,
     };
   }
   return { allowed: true };
 }
 
-module.exports = { canTransition };
+function stripRevisionSuffix(rfiNumber) {
+  return String(rfiNumber || "").replace(/\/R\d+$/, "");
+}
+
+function getMaxRevisionNumber(existingRfiNumbers, baseNumber, fallbackRev = 0) {
+  let maxRev = Number(fallbackRev || 0);
+  const prefix = `${baseNumber}/R`;
+  for (const num of existingRfiNumbers || []) {
+    const str = String(num || "");
+    if (!str.startsWith(prefix)) continue;
+    const suffix = Number(str.slice(prefix.length));
+    if (Number.isInteger(suffix) && suffix > maxRev) {
+      maxRev = suffix;
+    }
+  }
+  return maxRev;
+}
+
+module.exports = { canTransition, stripRevisionSuffix, getMaxRevisionNumber };
