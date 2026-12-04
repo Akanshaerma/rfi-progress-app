@@ -5,8 +5,23 @@ const { initDb } = require("./db/init");
 const rfiRoutes = require("./routes/rfiRoutes");
 
 const app = express();
-app.use(cors());
+const corsOrigins = (process.env.CORS_ORIGIN || "")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+app.use(
+  cors(
+    corsOrigins.length > 0
+      ? { origin: corsOrigins, credentials: true }
+      : undefined
+  )
+);
 app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.json({ service: "rfi-progress-backend", status: "ok", health: "/api/health" });
+});
 
 app.use("/api", rfiRoutes);
 
@@ -19,12 +34,12 @@ app.use((err, req, res, next) => {
   });
 });
 
-const PORT = process.env.PORT || 4000;
+const PORT = Number(process.env.PORT || 4000);
 
 async function start() {
   await initDb();
-  app.listen(PORT, () => {
-    console.log(`RFI Backend running on http://localhost:${PORT}`);
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`RFI Backend running on http://0.0.0.0:${PORT}`);
   });
 }
 

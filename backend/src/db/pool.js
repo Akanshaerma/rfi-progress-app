@@ -1,12 +1,23 @@
 ﻿const { Pool } = require("pg");
 
+function shouldUseSsl(connectionString) {
+  if (process.env.DB_SSL === "true") return true;
+  if (process.env.DB_SSL === "false") return false;
+  if (!connectionString) return false;
+  if (/sslmode=require/i.test(connectionString)) return true;
+  try {
+    const { hostname } = new URL(connectionString);
+    // Internal service hostnames (localhost, 127.0.0.1, db, Render dpg-xxx-a) have no dots; external cloud DBs do.
+    return hostname.includes(".") && hostname !== "127.0.0.1";
+  } catch {
+    return false;
+  }
+}
+
 const hasExplicitDbHost = Boolean(process.env.DB_HOST);
-const useSsl =
-  process.env.DB_SSL === "true" ||
-  (!hasExplicitDbHost &&
-    Boolean(process.env.DATABASE_URL) &&
-    !/localhost|127\.0\.0\.1/.test(process.env.DATABASE_URL) &&
-    process.env.DB_SSL !== "false");
+const useSsl = hasExplicitDbHost
+  ? process.env.DB_SSL === "true"
+  : shouldUseSsl(process.env.DATABASE_URL);
 
 const poolConfig =
   !hasExplicitDbHost && process.env.DATABASE_URL
